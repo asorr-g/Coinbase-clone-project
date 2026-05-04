@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import SearchDropdown from "./SearchDropdown";
 function Navbar() {
   const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const [activeMenu, setActiveMenu] = useState(null);
   const searchRef = useRef(null);
 
   useEffect(() => {
@@ -16,7 +17,7 @@ function Navbar() {
   }, []);
 
   return (
-    <nav className="bg-white border-b border-gray-200 px-6 py-4 flex items-center justify-between">
+    <nav className="fixed top-0 left-0 w-full z-50 bg-white border-b border-gray-200 px-6 py-4 flex items-center justify-between">
       {/* Logo */}
       <div className="flex items-center gap-8">
         <Link to="/">
@@ -39,16 +40,23 @@ function Navbar() {
           </Link>
           
           {/* Individuals Mega Menu */}
-          <div className="group h-full py-4 flex items-center">
-             <span className="text-gray-900 font-semibold text-sm cursor-pointer hover:bg-gray-100 px-3 py-2 rounded-full transition">
+          <div 
+            className="h-full py-4 flex items-center"
+            onMouseEnter={() => setActiveMenu('individuals')}
+            onMouseLeave={() => setActiveMenu(null)}
+          >
+             <span 
+               onClick={() => setActiveMenu(activeMenu === 'individuals' ? null : 'individuals')}
+               className="text-gray-900 font-semibold text-sm cursor-pointer hover:bg-gray-100 px-3 py-2 rounded-full transition"
+             >
                Individuals
              </span>
              
              {/* Backdrop blur overlay */}
-             <div className="fixed inset-0 top-[73px] bg-black/10 backdrop-blur-sm opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-40"></div>
+             <div className={`fixed inset-0 top-[73px] bg-black/10 backdrop-blur-sm transition-all duration-300 z-40 ${activeMenu === 'individuals' ? 'opacity-100 visible' : 'opacity-0 invisible'}`}></div>
 
              {/* Full width Dropdown container */}
-             <div className="fixed left-0 right-0 top-[73px] bg-white border-b border-gray-100 shadow-[0_10px_40px_-10px_rgba(0,0,0,0.1)] opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50 py-10 flex justify-center cursor-default font-normal">
+             <div className={`fixed left-0 right-0 top-[73px] bg-white border-b border-gray-100 shadow-[0_10px_40px_-10px_rgba(0,0,0,0.1)] transition-all duration-300 z-50 py-10 flex justify-center cursor-default font-normal ${activeMenu === 'individuals' ? 'opacity-100 visible' : 'opacity-0 invisible'}`}>
                 <div className="w-full max-w-7xl px-6 flex justify-between">
                   <div className="flex-1 grid grid-cols-2 gap-y-8 gap-x-12 pr-16 border-r border-gray-100">
                      {/* Column 1 */}
@@ -140,16 +148,23 @@ function Navbar() {
           </div>
 
           {/* Businesses Mega Menu */}
-          <div className="group h-full py-4 flex items-center">
-             <span className="text-gray-900 font-semibold text-sm cursor-pointer hover:bg-gray-100 px-3 py-2 rounded-full transition">
+          <div 
+            className="h-full py-4 flex items-center"
+            onMouseEnter={() => setActiveMenu('businesses')}
+            onMouseLeave={() => setActiveMenu(null)}
+          >
+             <span 
+               onClick={() => setActiveMenu(activeMenu === 'businesses' ? null : 'businesses')}
+               className="text-gray-900 font-semibold text-sm cursor-pointer hover:bg-gray-100 px-3 py-2 rounded-full transition"
+             >
                Businesses
              </span>
              
              {/* Backdrop blur overlay */}
-             <div className="fixed inset-0 top-[73px] bg-black/10 backdrop-blur-sm opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-40"></div>
+             <div className={`fixed inset-0 top-[73px] bg-black/10 backdrop-blur-sm transition-all duration-300 z-40 ${activeMenu === 'businesses' ? 'opacity-100 visible' : 'opacity-0 invisible'}`}></div>
 
              {/* Full width Dropdown container */}
-             <div className="fixed left-0 right-0 top-[73px] bg-white border-b border-gray-100 shadow-[0_10px_40px_-10px_rgba(0,0,0,0.1)] opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50 py-10 flex justify-center cursor-default font-normal">
+             <div className={`fixed left-0 right-0 top-[73px] bg-white border-b border-gray-100 shadow-[0_10px_40px_-10px_rgba(0,0,0,0.1)] transition-all duration-300 z-50 py-10 flex justify-center cursor-default font-normal ${activeMenu === 'businesses' ? 'opacity-100 visible' : 'opacity-0 invisible'}`}>
                 <div className="w-full max-w-7xl px-6 flex justify-between">
                   <div className="flex-1 grid grid-cols-2 gap-y-8 gap-x-12 pr-16 border-r border-gray-100">
                      {/* Column 1 */}
@@ -198,16 +213,23 @@ function Navbar() {
              </div>
           </div>
           {/* Institutions Mega Menu */}
-          <div className="group h-full py-4 flex items-center">
-             <span className="text-gray-900 font-semibold text-sm cursor-pointer hover:bg-gray-100 px-3 py-2 rounded-full transition relative">
+          <div 
+            className="h-full py-4 flex items-center"
+            onMouseEnter={() => setActiveMenu('institutions')}
+            onMouseLeave={() => setActiveMenu(null)}
+          >
+             <span 
+               onClick={() => setActiveMenu(activeMenu === 'institutions' ? null : 'institutions')}
+               className="text-gray-900 font-semibold text-sm cursor-pointer hover:bg-gray-100 px-3 py-2 rounded-full transition relative"
+             >
                Institutions
              </span>
              
              {/* Backdrop blur overlay */}
-             <div className="fixed inset-0 top-[73px] bg-black/10 backdrop-blur-sm opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-40"></div>
+             <div className={`fixed inset-0 top-[73px] bg-black/10 backdrop-blur-sm transition-all duration-300 z-40 ${activeMenu === 'institutions' ? 'opacity-100 visible' : 'opacity-0 invisible'}`}></div>
 
              {/* Full width Dropdown container */}
-             <div className="fixed left-0 right-0 top-[73px] bg-white border-b border-gray-100 shadow-[0_10px_40px_-10px_rgba(0,0,0,0.1)] opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50 py-10 flex justify-center cursor-default font-normal">
+             <div className={`fixed left-0 right-0 top-[73px] bg-white border-b border-gray-100 shadow-[0_10px_40px_-10px_rgba(0,0,0,0.1)] transition-all duration-300 z-50 py-10 flex justify-center cursor-default font-normal ${activeMenu === 'institutions' ? 'opacity-100 visible' : 'opacity-0 invisible'}`}>
                 <div className="w-full max-w-7xl px-6 flex justify-between">
                   <div className="flex-1 grid grid-cols-2 gap-y-2 gap-x-12 pr-16 border-r border-gray-100">
                      
@@ -305,16 +327,23 @@ function Navbar() {
              </div>
           </div>
           {/* Developers Mega Menu */}
-          <div className="group h-full py-4 flex items-center">
-             <span className="text-gray-900 font-semibold text-sm cursor-pointer hover:bg-gray-100 px-3 py-2 rounded-full transition relative">
+          <div 
+            className="h-full py-4 flex items-center"
+            onMouseEnter={() => setActiveMenu('developers')}
+            onMouseLeave={() => setActiveMenu(null)}
+          >
+             <span 
+               onClick={() => setActiveMenu(activeMenu === 'developers' ? null : 'developers')}
+               className="text-gray-900 font-semibold text-sm cursor-pointer hover:bg-gray-100 px-3 py-2 rounded-full transition relative"
+             >
                Developers
              </span>
              
              {/* Backdrop blur overlay */}
-             <div className="fixed inset-0 top-[73px] bg-black/10 backdrop-blur-sm opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-40"></div>
+             <div className={`fixed inset-0 top-[73px] bg-black/10 backdrop-blur-sm transition-all duration-300 z-40 ${activeMenu === 'developers' ? 'opacity-100 visible' : 'opacity-0 invisible'}`}></div>
 
              {/* Full width Dropdown container */}
-             <div className="fixed left-0 right-0 top-[73px] bg-white border-b border-gray-100 shadow-[0_10px_40px_-10px_rgba(0,0,0,0.1)] opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50 py-10 flex justify-center cursor-default font-normal">
+             <div className={`fixed left-0 right-0 top-[73px] bg-white border-b border-gray-100 shadow-[0_10px_40px_-10px_rgba(0,0,0,0.1)] transition-all duration-300 z-50 py-10 flex justify-center cursor-default font-normal ${activeMenu === 'developers' ? 'opacity-100 visible' : 'opacity-0 invisible'}`}>
                 <div className="w-full max-w-7xl px-6 flex justify-between">
                   <div className="flex-1 grid grid-cols-2 gap-y-2 gap-x-12 pr-16 border-r border-gray-100">
                      
@@ -406,16 +435,23 @@ function Navbar() {
              </div>
           </div>
           {/* Company Mega Menu */}
-          <div className="group h-full py-4 flex items-center">
-             <span className="text-gray-900 font-semibold text-sm cursor-pointer hover:bg-gray-100 px-3 py-2 rounded-full transition relative">
+          <div 
+            className="h-full py-4 flex items-center"
+            onMouseEnter={() => setActiveMenu('company')}
+            onMouseLeave={() => setActiveMenu(null)}
+          >
+             <span 
+               onClick={() => setActiveMenu(activeMenu === 'company' ? null : 'company')}
+               className="text-gray-900 font-semibold text-sm cursor-pointer hover:bg-gray-100 px-3 py-2 rounded-full transition relative"
+             >
                Company
              </span>
              
              {/* Backdrop blur overlay */}
-             <div className="fixed inset-0 top-[73px] bg-black/10 backdrop-blur-sm opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-40"></div>
+             <div className={`fixed inset-0 top-[73px] bg-black/10 backdrop-blur-sm transition-all duration-300 z-40 ${activeMenu === 'company' ? 'opacity-100 visible' : 'opacity-0 invisible'}`}></div>
 
              {/* Full width Dropdown container */}
-             <div className="fixed left-0 right-0 top-[73px] bg-white border-b border-gray-100 shadow-[0_10px_40px_-10px_rgba(0,0,0,0.1)] opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50 py-10 flex justify-center cursor-default font-normal">
+             <div className={`fixed left-0 right-0 top-[73px] bg-white border-b border-gray-100 shadow-[0_10px_40px_-10px_rgba(0,0,0,0.1)] transition-all duration-300 z-50 py-10 flex justify-center cursor-default font-normal ${activeMenu === 'company' ? 'opacity-100 visible' : 'opacity-0 invisible'}`}>
                 <div className="w-full max-w-7xl px-6 flex justify-between">
                   <div className="flex-1 grid grid-cols-2 gap-y-2 gap-x-12 pr-16 border-r border-gray-100">
                      

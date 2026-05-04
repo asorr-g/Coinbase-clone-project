@@ -1,8 +1,43 @@
-import { Link } from "react-router-dom";
+import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import API_URL from "../api";
 
 function SignUp() {
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
+  const [error, setError] = useState("");
+  const navigate = useNavigate();
+
+  const handleSignUp = async (e) => {
+    e.preventDefault();
+    setError("");
+
+    try {
+      const response = await fetch(`${API_URL}/auth/register`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, email, password }),
+      });
+
+      const data = await response.json();
+
+      if (response.ok) {
+        // Success!
+        alert("Account created successfully!");
+        navigate("/");
+      } else {
+        // Error from backend
+        setError(data.message || "Failed to create account");
+      }
+    } catch (err) {
+      setError("Server error. Please make sure the backend is running.");
+    }
+  };
+
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-white font-['Inter',sans-serif]">
       {/* Top Logo Bar */}
       <div className="p-6">
         <Link to="/">
@@ -18,64 +53,92 @@ function SignUp() {
 
       {/* Main Content Area */}
       <div className="flex flex-col items-center justify-center pt-8 pb-16 px-4">
-        <h1 className="text-[28px] md:text-[32px] font-semibold text-gray-900 mb-8 text-center max-w-sm leading-tight tracking-[-0.01em]">
-          What kind of account are you creating?
-        </h1>
+        <div className="w-full max-w-[480px]">
+          <h1 className="text-[32px] font-bold text-gray-900 mb-8 text-center tracking-[-0.02em]">
+            Create your account
+          </h1>
 
-        <div className="w-full max-w-[480px] flex flex-col gap-4">
-          
-          {/* Personal Account Option */}
-          <div className="border border-gray-200 rounded-xl p-6 flex items-start gap-6 cursor-pointer hover:border-gray-900 transition-colors shadow-sm hover:shadow-md">
-            <div className="w-12 h-12 shrink-0 flex items-center justify-center relative">
-               {/* Simplified Personal Icon mimicking screenshot */}
-               <div className="absolute top-1 w-4 h-4 rounded-full bg-[#0052FF]"></div>
-               <div className="absolute bottom-2 w-8 h-5 bg-[#0052FF] rounded-t-lg"></div>
-               <div className="absolute -bottom-1 -right-1 bg-black w-5 h-5 rounded-full flex items-center justify-center z-10 border-2 border-white">
-                  <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-               </div>
-               <div className="absolute top-0 bottom-0 left-0 right-0 border-l-[12px] border-r-[12px] border-gray-200 rounded-sm opacity-50 -z-10 mix-blend-multiply"></div>
+          {error && (
+            <div className="bg-red-50 text-red-600 p-3 rounded-lg mb-6 text-sm font-medium border border-red-200">
+              {error}
             </div>
+          )}
+
+          <form onSubmit={handleSignUp} className="flex flex-col gap-5">
             <div>
-              <h2 className="text-[17px] font-semibold text-gray-900 mb-1">Personal</h2>
-              <p className="text-[#5b616e] text-[15px]">Trade crypto as an individual.</p>
+              <label className="block text-sm font-semibold text-gray-900 mb-2">
+                Full Legal Name
+              </label>
+              <input
+                type="text"
+                placeholder="Satoshi Nakamoto"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                className="w-full border-2 border-gray-200 focus:border-[#0052FF] rounded-lg px-4 py-3.5 focus:outline-none focus:ring-0 text-[15px]"
+                required
+              />
             </div>
-          </div>
 
-          {/* Business Account Option */}
-          <div className="border border-gray-200 rounded-xl p-6 flex items-start gap-6 cursor-pointer hover:border-gray-900 transition-colors shadow-sm hover:shadow-md">
-            <div className="w-12 h-12 shrink-0 flex items-center justify-center relative">
-               {/* Simplified Business Icon mimicking screenshot */}
-               <div className="absolute top-1 left-2 w-3.5 h-3.5 rounded-full bg-gray-300"></div>
-               <div className="absolute bottom-2 left-1 w-6 h-5 bg-gray-300 rounded-t-lg"></div>
-               
-               <div className="absolute top-1 right-2 w-3.5 h-3.5 rounded-full bg-[#0052FF]"></div>
-               <div className="absolute bottom-2 right-1 w-6 h-5 bg-[#0052FF] rounded-t-lg"></div>
-
-               <div className="absolute bottom-0 left-1/2 -translate-x-1/2 bg-[#F2C94C] w-6 h-6 rounded-full flex items-center justify-center z-10 border-2 border-[#111214]">
-                  <div className="w-2.5 h-2.5 rounded-full border-2 border-[#111214]"></div>
-               </div>
-            </div>
             <div>
-              <h2 className="text-[17px] font-semibold text-gray-900 mb-1">Business</h2>
-              <p className="text-[#5b616e] text-[15px] leading-snug">Manage teams and portfolios, accept crypto payments, access APIs, and more</p>
+              <label className="block text-sm font-semibold text-gray-900 mb-2">
+                Email
+              </label>
+              <input
+                type="email"
+                placeholder="Your email address"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                className="w-full border-2 border-gray-200 focus:border-[#0052FF] rounded-lg px-4 py-3.5 focus:outline-none focus:ring-0 text-[15px]"
+                required
+              />
             </div>
-          </div>
 
-          {/* Developer Account Option */}
-          <div className="border border-gray-200 rounded-xl p-6 flex items-start gap-6 cursor-pointer hover:border-gray-900 transition-colors shadow-sm hover:shadow-md">
-            <div className="w-12 h-12 shrink-0 flex items-center justify-center relative">
-               {/* Simplified Developer Icon mimicking screenshot */}
-               <div className="w-8 h-8 relative transform rotate-45">
-                  <div className="absolute inset-0 bg-[#0052FF] opacity-90 rounded-sm"></div>
-                  <div className="absolute inset-0 bg-[#111214] scale-90 translate-x-1 -translate-y-1 rounded-sm"></div>
-                  <div className="absolute inset-0 bg-[#5CE1E6] scale-75 translate-x-3 -translate-y-3 rounded-sm opacity-80"></div>
-               </div>
+            <div className="mb-2">
+              <label className="block text-sm font-semibold text-gray-900 mb-2">
+                Password
+              </label>
+              <div className="relative">
+                <input
+                  type={showPassword ? "text" : "password"}
+                  placeholder="Minimum 8 characters"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  className="w-full border-2 border-gray-200 focus:border-[#0052FF] rounded-lg px-4 py-3.5 focus:outline-none focus:ring-0 text-[15px]"
+                  required
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                  className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-700"
+                >
+                  {showPassword ? (
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                      <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24M1 1l22 22" />
+                    </svg>
+                  ) : (
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                      <circle cx="12" cy="12" r="3" />
+                    </svg>
+                  )}
+                </button>
+              </div>
             </div>
-            <div>
-              <h2 className="text-[17px] font-semibold text-gray-900 mb-1">Developer</h2>
-              <p className="text-[#5b616e] text-[15px] leading-snug">Build onchain using developer tooling.</p>
-            </div>
-          </div>
+
+            <button 
+              type="submit"
+              className="w-full bg-[#0052FF] hover:bg-blue-700 text-white font-semibold py-4 rounded-full mt-2 transition cursor-pointer text-[15px]"
+            >
+              Create free account
+            </button>
+          </form>
+
+          <p className="text-center font-semibold text-gray-900 text-[14px] mt-8 mb-4">
+            Already have an account?{" "}
+            <Link to="/signin" className="text-[#0052FF] hover:underline">
+              Sign in
+            </Link>
+          </p>
 
         </div>
       </div>

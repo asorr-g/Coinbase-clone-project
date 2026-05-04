@@ -1,8 +1,39 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import API_URL from "../api";
 
 function SignIn() {
   const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
+  const [error, setError] = useState("");
+  const navigate = useNavigate();
+
+  const handleSignIn = async (e) => {
+    e.preventDefault();
+    setError("");
+
+    try {
+      const response = await fetch(`${API_URL}/auth/login`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, password }),
+      });
+
+      const data = await response.json();
+
+      if (response.ok) {
+        localStorage.setItem("token", data.token);
+        alert(`Welcome back, ${data.name}!`);
+        navigate("/");
+      } else {
+        // Error from backend
+        setError(data.message || "Failed to sign in");
+      }
+    } catch (err) {
+      setError("Server error. Please make sure the backend is running.");
+    }
+  };
 
   return (
     <div className="min-h-screen bg-white font-['Inter',sans-serif]">
@@ -25,23 +56,65 @@ function SignIn() {
             Sign in to Coinbase
           </h1>
 
-          <div className="mb-4">
-            <label className="block text-sm font-semibold text-gray-900 mb-2">
-              Email
-            </label>
-            <input
-              type="email"
-              placeholder="Your email address"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              className="w-full border-2 border-[#0052FF] rounded-lg px-4 py-3.5 focus:outline-none focus:ring-0 text-[15px]"
-              autoFocus
-            />
-          </div>
+          {error && (
+            <div className="bg-red-50 text-red-600 p-3 rounded-lg mb-6 text-sm font-medium border border-red-200">
+              {error}
+            </div>
+          )}
 
-          <button className="w-full bg-[#8fb3ff] text-white font-semibold py-3.5 rounded-full mb-6 transition cursor-pointer">
-            Continue
-          </button>
+          <form onSubmit={handleSignIn}>
+            <div className="mb-4">
+              <label className="block text-sm font-semibold text-gray-900 mb-2">
+                Email
+              </label>
+              <input
+                type="email"
+                placeholder="Your email address"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                className="w-full border-2 border-gray-200 focus:border-[#0052FF] rounded-lg px-4 py-3.5 focus:outline-none focus:ring-0 text-[15px]"
+                autoFocus
+              />
+            </div>
+
+            <div className="mb-6">
+              <label className="block text-sm font-semibold text-gray-900 mb-2">
+                Password
+              </label>
+              <div className="relative">
+                <input
+                  type={showPassword ? "text" : "password"}
+                  placeholder="Your password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  className="w-full border-2 border-gray-200 focus:border-[#0052FF] rounded-lg px-4 py-3.5 focus:outline-none focus:ring-0 text-[15px]"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                  className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-700"
+                >
+                  {showPassword ? (
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                      <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24M1 1l22 22" />
+                    </svg>
+                  ) : (
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                      <circle cx="12" cy="12" r="3" />
+                    </svg>
+                  )}
+                </button>
+              </div>
+            </div>
+
+            <button 
+              type="submit"
+              className="w-full bg-[#0052FF] hover:bg-blue-700 text-white font-semibold py-3.5 rounded-full mb-6 transition cursor-pointer"
+            >
+              Continue
+            </button>
+          </form>
 
           {/* Divider */}
           <div className="flex items-center gap-3 mb-6">
@@ -57,16 +130,6 @@ function SignIn() {
                 <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/>
               </svg>
               Sign in with Passkey
-            </button>
-            <button className="w-full flex items-center justify-center gap-3 bg-[#f3f4f6] hover:bg-gray-200 transition rounded-full py-3.5 font-semibold text-gray-900 text-[15px]">
-              <span className="font-bold text-[16px]">G</span>
-              Sign in with Google
-            </button>
-            <button className="w-full flex items-center justify-center gap-3 bg-[#f3f4f6] hover:bg-gray-200 transition rounded-full py-3.5 font-semibold text-gray-900 text-[15px]">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M17.05 20.28c-.98.95-2.05.88-3.08.4-1.09-.5-2.08-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.78 1.18-.19 2.29-.88 4.07-.84 1.58.12 2.92.81 3.75 1.96-3.32 1.76-2.6 6.38.74 7.6-.74 1.4-1.57 2.72-3.64 3.47zM12.03 7.25c-.21-2.93 2.5-5.32 5.06-5.25.32 2.76-2.56 5.34-5.06 5.25z"/>
-              </svg>
-              Sign in with Apple
             </button>
           </div>
 

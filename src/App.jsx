@@ -8,30 +8,32 @@ import AssetDetail from "./pages/AssetDetail";
 import Learn from "./pages/Learn";
 import SignIn from "./pages/SignIn";
 import SignUp from "./pages/SignUp";
+import Profile from "./pages/Profile";
+
 
 // Create a layout component to use hooks
 function Layout({ children }) {
   const location = useLocation();
   const isHomePage = location.pathname === "/";
-  const isAuthPage = location.pathname === "/signin" || location.pathname === "/signup";
+  const isAuthPage = location.pathname === "/signin" || location.pathname === "/signup" || location.pathname === "/profile";
 
   // Auth pages (like Sign Up) have their own pure layout without Navbar/Footer/Sidebar
   if (isAuthPage) {
-     return <>{children}</>;
+    return <>{children}</>;
   }
 
   // Hide the sidebar and its space-reserving flex layout on the home page entirely.
   // The home layout is just a clean, centered layout with the main content.
   if (isHomePage) {
-     return (
-        <div className="flex flex-col min-h-screen">
-            <Navbar />
-            <main className="flex-1 w-full mt-[73px]">
-              {children}
-            </main>
-            <Footer />
-        </div>
-     );
+    return (
+      <div className="flex flex-col min-h-screen">
+        <Navbar />
+        <main className="flex-1 w-full mt-[73px]">
+          {children}
+        </main>
+        <Footer />
+      </div>
+    );
   }
 
   // Other pages (Explore, etc) still get the sidebar flex layout
@@ -41,8 +43,8 @@ function Layout({ children }) {
       <div className="flex flex-1 mt-[73px]">
         <Sidebar className="fixed inset-y-0 left-0 top-[73px] w-64 bg-white border-r border-gray-100 z-30" />
         <div className="flex-1 ml-64 p-8">
-            {children}
-            <Footer />
+          {children}
+          <Footer />
         </div>
       </div>
     </div>
@@ -52,16 +54,17 @@ function Layout({ children }) {
 function App() {
   return (
     <BrowserRouter>
-       <Layout>
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/explore" element={<Explore />} />
-            <Route path="/asset/:id" element={<AssetDetail />} />
-            <Route path="/learn" element={<Learn />} />
-            <Route path="/signin" element={<SignIn />} />
-            <Route path="/signup" element={<SignUp />} />
-          </Routes>
-       </Layout>
+      <Layout>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/explore" element={<Explore />} />
+          <Route path="/asset/:id" element={<AssetDetail />} />
+          <Route path="/learn" element={<Learn />} />
+          <Route path="/signin" element={<SignIn />} />
+          <Route path="/signup" element={<SignUp />} />
+          <Route path="/profile" element={<Profile />} />
+        </Routes>
+      </Layout>
     </BrowserRouter>
   );
 }

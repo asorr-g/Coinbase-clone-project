@@ -1,109 +1,7 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-
-const tableData = [
-  {
-    id: "bitcoin",
-    name: "Bitcoin",
-    symbol: "BTC",
-    icon: "/src/assets/icons/Bitcoin.png",
-    price: "719,660.40",
-    change: -1.06,
-    mktCap: "14.5T",
-    volume: "378.3B",
-  },
-  {
-    id: "ethereum",
-    name: "Ethereum",
-    symbol: "ETH",
-    icon: "/src/assets/icons/Ethereum.png",
-    price: "21,181.87",
-    change: -0.77,
-    mktCap: "2.5T",
-    volume: "107.3B",
-  },
-  {
-    id: "tether",
-    name: "Tether",
-    symbol: "USDT",
-    icon: "/src/assets/icons/Chainlink.png", // fallback icon
-    price: "10.79",
-    change: -0.03,
-    mktCap: "2.0T",
-    volume: "721.1B",
-  },
-  {
-    id: "bnb",
-    name: "BNB",
-    symbol: "BNB",
-    icon: "/src/assets/icons/Bitcoin.png", // fallback icon
-    price: "8,674.87",
-    change: -0.33,
-    mktCap: "906.2B",
-    volume: "14.2B",
-  },
-  {
-    id: "xrp",
-    name: "XRP",
-    symbol: "XRP",
-    icon: "/src/assets/icons/Cardano.png", // fallback
-    price: "14.60",
-    change: -0.24,
-    mktCap: "891.0B",
-    volume: "19.0B",
-  },
-  {
-    id: "usdc",
-    name: "USDC",
-    symbol: "USDC",
-    subLabel: "Earn 3.35% APY",
-    icon: "/src/assets/icons/Ethereum.png", // fallback
-    price: "10.80",
-    change: 0.0,
-    mktCap: "833.9B",
-    volume: "77.8B",
-  },
-  {
-    id: "solana",
-    name: "Solana",
-    symbol: "SOL",
-    icon: "/src/assets/icons/Ethereum.png", // fallback
-    price: "894.06",
-    change: -0.28,
-    mktCap: "508.8B",
-    volume: "33.3B",
-  },
-  {
-    id: "tron",
-    name: "TRON",
-    symbol: "TRX",
-    icon: "/src/assets/icons/Bitcoin.png", // fallback
-    price: "3.13",
-    change: 1.25,
-    mktCap: "296.1B",
-    volume: "5.2B",
-  },
-  {
-    id: "dogecoin",
-    name: "Dogecoin",
-    symbol: "DOGE",
-    icon: "/src/assets/icons/Cardano.png", // fallback
-    price: "0.97",
-    change: -0.07,
-    mktCap: "140.3B",
-    volume: "10.3B",
-  },
-  {
-    id: "cardano",
-    name: "Cardano",
-    symbol: "ADA",
-    icon: "/src/assets/icons/Cardano.png", // fallback
-    price: "2.73",
-    change: -0.98,
-    mktCap: "97.7B",
-    volume: "4.8B",
-  },
-];
+import API_URL from "../api";
+import AddCryptoModal from "../components/crypto/AddCryptoModal";
 
 const Sparkline = ({ color }) => (
   <svg width="60" height="20" viewBox="0 0 60 20" fill="none" className="block max-w-[60px]">
@@ -117,6 +15,30 @@ const Sparkline = ({ color }) => (
 );
 
 function Explore() {
+  const [tableData, setTableData] = useState([]);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
+  const fetchCryptos = () => {
+    fetch(`${API_URL}/crypto`)
+      .then(res => res.json())
+      .then(data => {
+        if (Array.isArray(data)) {
+          setTableData(data);
+        } else {
+          setTableData([]);
+          console.error("Backend returned non-array data:", data);
+        }
+      })
+      .catch(err => {
+        setTableData([]);
+        console.error("Failed to fetch cryptos:", err);
+      });
+  };
+
+  useEffect(() => {
+    fetchCryptos();
+  }, []);
+
   return (
     <main className="bg-white min-h-screen">
        <div className="max-w-7xl mx-auto px-6 py-10 grid grid-cols-1 lg:grid-cols-3 gap-12">
@@ -178,9 +100,21 @@ function Explore() {
 
             {/* Crypto market prices */}
             <div>
-               <div className="flex items-center gap-3 mb-2">
-                 <h2 className="text-xl font-bold text-gray-900 tracking-tight">Crypto market prices</h2>
-                 <span className="bg-gray-50 text-gray-500 text-[11px] px-2.5 py-1 rounded-full font-medium">10,507 assets</span>
+               <div className="flex items-center justify-between mb-2">
+                 <div className="flex items-center gap-3">
+                   <h2 className="text-xl font-bold text-gray-900 tracking-tight">Crypto market prices</h2>
+                   <span className="bg-gray-50 text-gray-500 text-[11px] px-2.5 py-1 rounded-full font-medium">10,507 assets</span>
+                 </div>
+                 <button 
+                   onClick={() => setIsModalOpen(true)}
+                   className="flex items-center gap-2 bg-[#0052FF] text-white px-4 py-2 rounded-full text-sm font-semibold hover:bg-blue-700 transition shadow-sm"
+                 >
+                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                     <line x1="12" y1="5" x2="12" y2="19"></line>
+                     <line x1="5" y1="12" x2="19" y2="12"></line>
+                   </svg>
+                   Add Asset
+                 </button>
                </div>
                <p className="text-gray-500 text-[13px] mb-4 max-w-2xl leading-relaxed">
                   The overall crypto market is standing this week. As of today, the total crypto market capitalization is 25.99 trillion, representing a 0.38% decrease from last week.{' '}
@@ -219,15 +153,15 @@ function Explore() {
                      </div>
 
                      {tableData.map((crypto, i) => {
-                        const isPositive = crypto.change > 0;
-                        const isZero = crypto.change === 0;
+                        const isPositive = crypto.change24h > 0;
+                        const isZero = crypto.change24h === 0;
                         
                         return (
-                           <div key={crypto.id} className="grid grid-cols-[auto_2fr_1.5fr_1fr_1fr_1.5fr_1.5fr_1fr] py-[18px] border-b border-gray-100 items-center hover:bg-gray-50 transition cursor-pointer">
+                           <div key={crypto._id || crypto.id || i} className="grid grid-cols-[auto_2fr_1.5fr_1fr_1fr_1.5fr_1.5fr_1fr] py-[18px] border-b border-gray-100 items-center hover:bg-gray-50 transition cursor-pointer">
                               <div className="w-8 flex justify-center text-gray-300">☆</div>
                               <div className="flex items-center gap-3">
                                  <img
-                                   src={crypto.icon}
+                                   src={crypto.image}
                                    alt={crypto.name}
                                    className="w-8 h-8 rounded-full bg-blue-50 object-cover"
                                    onError={(e) => { e.target.src = '/src/assets/icons/Bitcoin.png'; }}
@@ -247,14 +181,14 @@ function Explore() {
                                     </p>
                                  </div>
                               </div>
-                              <div className="font-medium text-gray-900 text-sm">GHS {crypto.price}</div>
+                              <div className="font-medium text-gray-900 text-sm">GHS {crypto.price?.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}</div>
                               <div><Sparkline color={isPositive || isZero ? (isZero ? "#3b82f6" : "#22c55e") : "#ef4444"} /></div>
                               <div className={`font-medium text-sm flex items-center gap-1 ${isZero ? "text-gray-900" : (isPositive ? "text-green-500" : "text-red-500")}`}>
                                  {!isZero && <span>{isPositive ? "↗" : "↘"}</span>}
-                                 {Math.abs(crypto.change).toFixed(2)}%
+                                 {Math.abs(crypto.change24h || 0).toFixed(2)}%
                               </div>
-                              <div className="text-gray-900 text-sm font-medium">GHS {crypto.mktCap}</div>
-                              <div className="text-gray-900 text-sm font-medium">GHS {crypto.volume}</div>
+                              <div className="text-gray-900 text-sm font-medium">GHS {crypto.mktCap || "1.0T"}</div>
+                              <div className="text-gray-900 text-sm font-medium">GHS {crypto.volume || "10.0B"}</div>
                               <div className="flex justify-center">
                                  <button className="bg-[#0052FF] text-white px-5 py-1.5 rounded-[20px] text-sm font-semibold hover:bg-blue-700 transition">Trade</button>
                               </div>
@@ -350,8 +284,23 @@ function Explore() {
                   </div>
                </div>
             </div>
+            
+            <div className="flex gap-4 border-b border-gray-100 pb-8 mt-12">
+               <a href="#" className="text-sm font-semibold text-gray-500 hover:text-gray-900">About</a>
+               <a href="#" className="text-sm font-semibold text-gray-500 hover:text-gray-900">Careers</a>
+               <a href="#" className="text-sm font-semibold text-gray-500 hover:text-gray-900">Affiliates</a>
+               <a href="#" className="text-sm font-semibold text-gray-500 hover:text-gray-900">Support</a>
+            </div>
+
          </div>
        </div>
+
+       {/* Add Asset Modal */}
+       <AddCryptoModal 
+         isOpen={isModalOpen} 
+         onClose={() => setIsModalOpen(false)} 
+         onAssetAdded={fetchCryptos}
+       />
 
        {/* Bottom Full-width CTA */}
        <div className="bg-[#0052FF] w-full py-16 flex items-center justify-center overflow-hidden">
