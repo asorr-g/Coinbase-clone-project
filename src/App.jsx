@@ -11,6 +11,12 @@ import SignUp from "./pages/SignUp";
 import Profile from "./pages/Profile";
 
 
+const WarningBanner = () => (
+  <div className="bg-yellow-400 text-yellow-900 px-4 py-2 text-center text-sm font-bold z-[9999] relative">
+    STUDENT PROJECT: This is a demo application and is not affiliated with Coinbase in any way.
+  </div>
+);
+
 // Create a layout component to use hooks
 function Layout({ children }) {
   const location = useLocation();
@@ -54,6 +60,7 @@ function Layout({ children }) {
 function App() {
   return (
     <BrowserRouter>
+      <WarningBanner />
       <Layout>
         <Routes>
           <Route path="/" element={<Home />} />

@@ -164,7 +164,7 @@ function Explore() {
                                    src={crypto.image}
                                    alt={crypto.name}
                                    className="w-8 h-8 rounded-full bg-blue-50 object-cover"
-                                   onError={(e) => { e.target.src = '/src/assets/icons/Bitcoin.png'; }}
+                                   onError={(e) => { e.target.src = '/assets/icons/Bitcoin.png'; }}
                                  />
                                  <div>
                                     <p className="font-semibold text-gray-900 text-sm flex items-center gap-1">

@@ -78,9 +78,12 @@ function SignIn() {
             </div>
 
             <div className="mb-6">
-              <label className="block text-sm font-semibold text-gray-900 mb-2">
-                Password
-              </label>
+              <div className="flex justify-between items-end mb-2">
+                <label className="block text-sm font-semibold text-gray-900">
+                  Password
+                </label>
+                <span className="text-[11px] font-bold text-red-500 bg-red-50 px-2 py-0.5 rounded">DEMO APP: Do not use real passwords</span>
+              </div>
               <div className="relative">
                 <input
                   type={showPassword ? "text" : "password"}

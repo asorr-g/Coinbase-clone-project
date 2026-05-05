@@ -37,7 +37,7 @@ function Home() {
       <section className="max-w-7xl mx-auto px-6 py-16 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
         <div className="flex justify-center flex-1">
           <img
-            src="/src/assets/images/hero-phone.png"
+            src="/assets/images/hero-phone.png"
             alt="Coinbase App"
             className="w-full max-w-[600px] object-contain rounded-[40px] md:scale-110 drop-shadow-lg"
           />
@@ -123,7 +123,7 @@ function Home() {
                       src={crypto.image}
                       alt={crypto.name}
                       className="w-8 h-8 rounded-full"
-                      onError={(e) => { e.target.src = '/src/assets/icons/Bitcoin.png'; }}
+                      onError={(e) => { e.target.src = '/assets/icons/Bitcoin.png'; }}
                     />
                     <span className="text-white font-medium text-[17px]">{crypto.name}</span>
                   </div>
@@ -144,7 +144,7 @@ function Home() {
       <section className="bg-white py-24 px-6 relative w-full overflow-hidden">
         <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
           <div className="rounded-[24px] overflow-hidden shadow-2xl bg-black flex items-center justify-center p-4">
-            <img src="/src/assets/images/trading.png" alt="Advanced Trading" className="w-full h-auto object-cover rounded-xl" />
+            <img src="/assets/images/trading.png" alt="Advanced Trading" className="w-full h-auto object-cover rounded-xl" />
           </div>
           <div className="pl-8">
             <h2 className="text-[40px] font-bold text-gray-900 mb-4 leading-tight tracking-[-0.01em]">
@@ -165,7 +165,7 @@ function Home() {
         <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
           <div className="pr-8">
             <span className="inline-flex items-center gap-2 text-xs font-semibold tracking-wider text-[#5b616e] mb-4">
-              <img src="/src/assets/icons/i.coinbase1.png" alt="Coinbase One" className="w-[18px] h-[18px]" onError={(e) => { e.target.style.display = 'none'; }} />
+              <img src="/assets/icons/i.coinbase1.png" alt="Coinbase One" className="w-[18px] h-[18px]" onError={(e) => { e.target.style.display = 'none'; }} />
               COINBASE ONE
             </span>
             <h2 className="text-[40px] font-bold text-gray-900 mb-4 leading-tight tracking-[-0.01em]">Zero trading fees, more rewards.</h2>
@@ -173,7 +173,7 @@ function Home() {
             <button className="text-white px-8 py-3 rounded-full font-semibold transition hover:opacity-90" style={{ backgroundColor: "#000000" }}>Start free trial</button>
           </div>
           <div className="bg-[#f5f5f5] rounded-[32px] overflow-hidden flex justify-center items-center">
-            <img src="/src/assets/images/free-trial.png" alt="Coinbase One" className="w-full max-w-[440px] drop-shadow-sm rounded-[32px]" />
+            <img src="/assets/images/free-trial.png" alt="Coinbase One" className="w-full max-w-[440px] drop-shadow-sm rounded-[32px]" />
           </div>
         </div>
       </section>
@@ -182,7 +182,7 @@ function Home() {
       <section className="bg-white py-24 px-6 relative w-full overflow-hidden">
         <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
           <div className="bg-[#f5f5f5] rounded-[32px] overflow-hidden shadow-sm flex items-center justify-center">
-            <img src="/src/assets/images/base-app.png" alt="Base App" className="w-full max-w-[440px] rounded-[32px]" />
+            <img src="/assets/images/base-app.png" alt="Base App" className="w-full max-w-[440px] rounded-[32px]" />
           </div>
           <div className="pl-8">
             <span className="inline-flex items-center gap-2 text-xs font-semibold tracking-wider text-[#5b616e] mb-4">
@@ -209,21 +209,21 @@ function Home() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <div className="cursor-pointer group">
               <div className="h-[200px] rounded-[16px] overflow-hidden mb-6 relative">
-                <img src="/src/assets/images/learn-usdc.png" alt="USDC" className="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+                <img src="/assets/images/learn-usdc.png" alt="USDC" className="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
               </div>
               <h3 className="font-bold text-gray-900 text-[20px] mb-3 leading-snug">USDC: The digital dollar for the global crypto economy</h3>
               <p className="text-[#5b616e] text-[15px] leading-relaxed">Coinbase believes crypto will be part of the solution for creating an open financial system...</p>
             </div>
             <div className="cursor-pointer group">
               <div className="h-[200px] rounded-[16px] overflow-hidden mb-6 relative">
-                <img src="/src/assets/images/learn-bankaccount.png" alt="Bank" className="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+                <img src="/assets/images/learn-bankaccount.png" alt="Bank" className="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
               </div>
               <h3 className="font-bold text-gray-900 text-[20px] mb-3 leading-snug">Can crypto really replace your bank account?</h3>
               <p className="text-[#5b616e] text-[15px] leading-relaxed">If you're a big enough fan of crypto, you've probably heard the phrase "be your own bank"...</p>
             </div>
             <div className="cursor-pointer group">
               <div className="h-[200px] rounded-[16px] overflow-hidden mb-6 relative">
-                <img src="/src/assets/images/learn-invest.png" alt="Invest" className="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+                <img src="/assets/images/learn-invest.png" alt="Invest" className="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
               </div>
               <h3 className="font-bold text-gray-900 text-[20px] mb-3 leading-snug">When is the best time to invest in crypto?</h3>
               <p className="text-[#5b616e] text-[15px] leading-relaxed">Cryptocurrencies like Bitcoin can experience daily price volatility...</p>
@@ -244,7 +244,7 @@ function Home() {
             </div>
           </div>
           <div className="w-full md:w-1/2 flex justify-center md:justify-end mt-16 md:mt-0">
-            <img src="/src/assets/images/cta-logos.png" alt="Logos pattern" className="w-full max-w-[460px]" />
+            <img src="/assets/images/cta-logos.png" alt="Logos pattern" className="w-full max-w-[460px]" />
           </div>
         </div>
       </section>

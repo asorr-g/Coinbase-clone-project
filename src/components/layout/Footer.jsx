@@ -207,6 +207,10 @@ function Footer() {
                 <span className="hover:text-[#0052FF] cursor-pointer transition">Terms & Conditions</span>
               </div>
            </div>
+           
+           <div className="mt-8 bg-gray-100 p-4 rounded-xl text-center text-gray-500 text-sm border border-gray-200">
+             <strong>Disclaimer:</strong> This is a student demo project built for educational purposes. It is not affiliated with Coinbase. <strong>Please do not enter any real personal information, real passwords, or real financial data.</strong>
+           </div>
         </div>
       </div>
     </footer>
